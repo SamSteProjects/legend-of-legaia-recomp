@@ -1,7 +1,7 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$BuildDirectory,
-    [string]$Version = "v0.1.0-playtest"
+    [string]$Version = "v0.1.5-playtest"
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,10 +22,13 @@ New-Item -ItemType Directory -Force -Path $stage, (Join-Path $stage 'bios'), (Jo
 
 Copy-Item (Join-Path $BuildDirectory 'LegaiaRecomp.exe') $stage
 Copy-Item (Join-Path $BuildDirectory 'SDL2.dll') $stage
-Copy-Item (Join-Path $repo 'README.md'), (Join-Path $repo 'game.toml'), (Join-Path $repo 'Run LegaiaRecomp.bat') $stage
+Copy-Item (Join-Path $repo 'README.md'), (Join-Path $repo 'game.toml'), (Join-Path $repo 'settings.toml'), (Join-Path $repo 'Run LegaiaRecomp.bat') $stage
 Copy-Item (Join-Path $repo 'bios\README.md') (Join-Path $stage 'bios')
 Copy-Item (Join-Path $repo 'disc\README.md') (Join-Path $stage 'disc')
 Copy-Item (Join-Path $repo 'game\README.md') (Join-Path $stage 'game')
 
 Compress-Archive -Path $stage -DestinationPath $zip -CompressionLevel Optimal
+& tar -tf $zip | Select-String -Pattern '\.(bin|cue|mcd)$|SCUS_942\.54|SCPH1001\.BIN|psx_' | ForEach-Object {
+    throw "Refusing to publish restricted payload or diagnostics: $_"
+}
 Write-Host "Created $zip"

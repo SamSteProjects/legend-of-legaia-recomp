@@ -24,7 +24,7 @@ This project cannot provide any Sony or game data. You must supply your own lega
 
 ## Setup
 
-1. Download and extract the latest `LegaiaRecomp-windows-x64.zip` from [Releases](../../releases).
+1. Download and extract the latest `LegaiaRecomp-windows-x64-v*.zip` from [Releases](../../releases).
 2. Place the extracted `SCUS_942.54` at `disc\\SCUS_942.54`.
 3. Put the matching `.cue` and `.bin` in `game\\`. The cue file must be named `Legend of Legaia (USA).cue` or update `game.toml` to match it.
 4. Put your BIOS at `bios\\SCPH1001.BIN`.

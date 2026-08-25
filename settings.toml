@@ -1,0 +1,6 @@
+[controller]
+# Use the first SDL-recognized gamepad for Player 1 by default. Keyboard input
+# remains available through the runtime's standard bindings.
+p1_device = "gamepad"
+p1_mode = "digital"
+p1_deadzone = 3277
