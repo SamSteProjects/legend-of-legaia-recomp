@@ -1,7 +1,9 @@
 param(
     [Parameter(Mandatory = $true)]
     [string]$BuildDirectory,
-    [string]$Version = "v0.1.5-playtest"
+    [string]$Version = "v0.1.6-proton-playtest",
+    [switch]$OverlayCacheTest,
+    [string]$CacheDirectory = ""
 )
 
 $ErrorActionPreference = 'Stop'
@@ -22,7 +24,33 @@ New-Item -ItemType Directory -Force -Path $stage, (Join-Path $stage 'bios'), (Jo
 
 Copy-Item (Join-Path $BuildDirectory 'LegaiaRecomp.exe') $stage
 Copy-Item (Join-Path $BuildDirectory 'SDL2.dll') $stage
-Copy-Item (Join-Path $repo 'README.md'), (Join-Path $repo 'game.toml'), (Join-Path $repo 'settings.toml'), (Join-Path $repo 'Run LegaiaRecomp.bat') $stage
+Copy-Item (Join-Path $repo 'README.md'), (Join-Path $repo 'settings.toml'), (Join-Path $repo 'Run LegaiaRecomp.bat') $stage
+if ($OverlayCacheTest) {
+    if (-not $CacheDirectory) {
+        $CacheDirectory = Join-Path $BuildDirectory 'cache'
+    }
+    if (-not (Test-Path $CacheDirectory)) {
+        throw "Overlay cache test requested, but cache was not found at $CacheDirectory"
+    }
+    $cacheFiles = Get-ChildItem -Recurse -File $CacheDirectory | Where-Object {
+        $_.Extension -in '.dll', '.ranges'
+    }
+    $pairs = $cacheFiles | Where-Object { $_.Extension -eq '.dll' }
+    if (-not $pairs) {
+        throw "Overlay cache test requested, but no shard DLLs were found at $CacheDirectory"
+    }
+    Copy-Item (Join-Path $repo 'game.overlay-cache-test.toml') (Join-Path $stage 'game.toml')
+    Copy-Item (Join-Path $repo 'game.static-only.toml'), (Join-Path $repo 'Run Static Overlay Fallback.bat'), (Join-Path $repo 'PROTON_TESTING.md') $stage
+    $cacheRoot = (Resolve-Path $CacheDirectory).Path.TrimEnd([char[]]'\/')
+    foreach ($cacheFile in $cacheFiles) {
+        $relative = $cacheFile.FullName.Substring($cacheRoot.Length).TrimStart([char[]]'\/')
+        $destination = Join-Path (Join-Path $stage 'cache') $relative
+        New-Item -ItemType Directory -Force -Path (Split-Path -Parent $destination) | Out-Null
+        Copy-Item $cacheFile.FullName $destination
+    }
+} else {
+    Copy-Item (Join-Path $repo 'game.toml') $stage
+}
 Copy-Item (Join-Path $repo 'bios\README.md') (Join-Path $stage 'bios')
 Copy-Item (Join-Path $repo 'disc\README.md') (Join-Path $stage 'disc')
 Copy-Item (Join-Path $repo 'game\README.md') (Join-Path $stage 'game')

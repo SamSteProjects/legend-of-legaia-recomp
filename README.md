@@ -33,6 +33,23 @@ This project cannot provide any Sony or game data. You must supply your own lega
 
 The game creates virtual memory cards in `saves\\`. Back up that folder before trying experimental builds.
 
+## Steam Deck / Proton
+
+The package is a Windows x64 build, not a native Linux build. It can be used
+through Steam Proton; the release executable contains the required Legaia CD
+response-timing default, so Proton users do **not** need to invoke the Windows
+batch launcher.
+
+1. In Steam Desktop Mode, add `LegaiaRecomp.exe` as a non-Steam game.
+2. In that shortcut's **Properties > Compatibility**, force a current Proton
+   build (Proton Experimental or Proton GE are reasonable starting points).
+3. Launch `LegaiaRecomp.exe` from Steam. Keep the supplied `bios`, `disc`,
+   `game`, and `saves` folders beside it exactly as described above.
+
+This is Proton guidance, not a claim of native-Linux support. Please report
+your Proton version, Steam Deck OS version, renderer, location/action, and a
+`Ctrl+F12` snapshot or crash report if a problem occurs.
+
 ## Debug tools
 
 Press `F10` to toggle the external runtime overlay, then press `Tab` until the

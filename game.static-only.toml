@@ -1,0 +1,27 @@
+# Legend of Legaia (USA) - static-overlay fallback
+
+[game]
+name = "Legend of Legaia"
+id = "SCUS-94254"
+exe = "disc/SCUS_942.54"
+disc = "game/Legend of Legaia (USA).cue"
+load_address = "0x80010000"
+entry_pc = "0x80026C28"
+text_size = "0x6B800"
+stack_base = "0x801FFFF0"
+
+[recompiler]
+seeds = "seeds/initial.txt"
+strict = true
+discovery = "whole-image"
+out_dir = "generated"
+out_stem = "SCUS_94254"
+
+[runtime]
+window_title = "Legend of Legaia Recompiled - Static Overlay Fallback"
+controller = "digital"
+memcard_dir = "saves"
+overlay_cache = false
+
+[video]
+renderer = "software"
