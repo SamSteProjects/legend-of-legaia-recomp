@@ -48,7 +48,25 @@ batch launcher.
 
 This is Proton guidance, not a claim of native-Linux support. Please report
 your Proton version, Steam Deck OS version, renderer, location/action, and a
-`Ctrl+F12` snapshot or crash report if a problem occurs.
+diagnostic snapshot or crash report if a problem occurs.
+
+## Diagnostic capture
+
+The runtime keeps a small, bounded diagnostic history enabled by default. A
+severe short hitch automatically preserves the recent history as
+`psx_hitch_report.json` beside the executable. This is intended to catch brief
+item, Spirit, Art, summon, FMV, and field pauses that recover before the older
+full-freeze detector fires.
+
+You can also preserve a report manually immediately after a problem:
+
+- Keyboard: **Ctrl + F12**
+- Controller / Steam Deck: **Select + L3 + R3**
+
+Manual capture writes `psx_manual_snapshot.json` and asks the rolling recorder
+to preserve `psx_hitch_report.json`. Reports are bounded and overwritten rather
+than accumulated indefinitely. They contain runtime diagnostic state, not game,
+BIOS, disc, or save payloads.
 
 ## Debug tools
 
@@ -65,7 +83,10 @@ returns to the prior field or town on exit.
 
 ## Reporting a problem
 
-Open an issue with the release version, your Windows version, location/action immediately before the problem, whether it is repeatable, and any `psx_crash.txt`, `psx_last_run_report.json`, or `Ctrl+F12` snapshot produced beside the executable.
+Open an issue with the release version, your Windows or Proton environment,
+location/action immediately before the problem, whether it is repeatable, and
+any `psx_crash.txt`, `psx_last_run_report.json`, `psx_hitch_report.json`, or
+`psx_manual_snapshot.json` produced beside the executable.
 
 Do not upload game images, BIOS files, or copyrighted extracted game assets.
 
