@@ -5,6 +5,10 @@ adds an always-on, bounded hitch recorder so short recovered pauses can be
 diagnosed on machines where the game behaves differently from the development
 system.
 
+The exact runtime source used for this build is available on the
+[`legaia-v0.1.7-release-source`](https://github.com/SamSteProjects/psxrecomp/tree/legaia-v0.1.7-release-source)
+branch at commit `ce833027`.
+
 ## What changed
 
 - Records a compact rolling runtime history by default.
@@ -38,3 +42,9 @@ data.
 This package contains no Sony BIOS or Legend of Legaia game data. Supply your
 own legally obtained USA game image and PlayStation BIOS as described in the
 included README.
+
+## Package checksum
+
+`LegaiaRecomp-windows-x64-v0.1.7-diagnostic-playtest.zip`
+
+SHA-256: `DC90A938FAB56230D4A07D3F8958A1C9075D5450AB1E2EBE5A9D848D9D880BDE`
